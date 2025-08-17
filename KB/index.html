@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KB网站 - 校园新闻及趣事</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-transition-overlay"></div>
+    
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">KB</span>
+                <span class="logo-accent">校园</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="home">
+                    <a href="#home" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item" data-page="articles">
+                    <a href="#articles" class="nav-link">新闻趣事</a>
+                </li>
+                <li class="nav-item" data-page="about">
+                    <a href="#about" class="nav-link">关于我</a>
+                </li>
+                <li class="nav-item" data-page="contact">
+                    <a href="#contact" class="nav-link">联系我</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主页面容器 -->
+    <div class="page-container">
+        <!-- 首页 -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="title-line">KB网站</span>
+                        <span class="title-line">校园新闻趣事</span>
+                    </h1>
+                    <p class="hero-subtitle">分享校园生活，记录青春点滴</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="navigateToPage('articles')">添加新闻</button>
+                        <button class="btn btn-secondary" onclick="navigateToPage('about')">认识我</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="tetris-game-container">
+                        <canvas id="tetrisCanvas" width="300" height="600"></canvas>
+                        <div class="game-score-display">得分: <span id="score">0</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 移除原有的俄罗斯方块游戏区域 -->
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">📰</div>
+                    <h3>校园新闻</h3>
+                    <p>最新校园动态，即时更新</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">😂</div>
+                    <h3>趣事分享</h3>
+                    <p>校园里的搞笑瞬间，欢乐不断</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📸</div>
+                    <h3>精彩图集</h3>
+                    <p>记录校园生活的精彩瞬间</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 文章页面 -->
+        <section id="articles" class="page">
+            <div class="page-header">
+                <h2>校园新闻与趣事</h2>
+                <p>分享校园里的点点滴滴</p>
+            </div>
+            
+            <div class="articles-grid">
+                <!-- 这里将放置你的第一个新闻文章 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="images/DSC_0579.JPG" alt="文章图片">
+                    </div>
+                    <div class="article-content">
+                        <h3>没有</h3>
+                        <p class="article-excerpt">还没开学，敬请期待：）</p>
+                        <div class="article-meta">
+                            <span class="date">2024-06-17</span>
+                            <span class="read-time">无聊弄的</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="load-more-container">
+                <button class="btn btn-outline" id="loadMoreBtn">展示更多</button>
+            </div>
+        </section>
+
+        <!-- 关于页面 -->
+        <section id="about" class="page">
+            <div class="about-container">
+                <!-- 全屏视频容器 -->
+                <div class="fullscreen-video-container" id="videoContainer">
+                    <video id="aboutVideo" class="fullscreen-video">
+                        <source src="videos/kb-website.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放。
+                    </video>
+                    <div class="video-overlay"></div>
+                    <button class="play-button" id="playButton">
+                        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="40" cy="40" r="38" stroke="white" stroke-width="4"/>
+                            <polygon points="55,40 30,25 30,55" fill="white"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- 个人信息和游戏区域 -->
+                <div class="content-row">
+                    <!-- 个人信息区域 -->
+                    <div class="personal-info" id="personalInfo">
+                        <div class="info-card">
+                            <div class="profile-header">
+                                  <div class="profile-avatar">
+                                    <img src="images/OIP-C.jpg" alt="KB的头像">
+                                </div>
+                                <div class="profile-title">
+                                    <h3>KB</h3>
+                                    <p>校园生活记录者</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-section">
+                                <h4>关于我</h4>
+                                <p>大家好，我是KB，一名热爱生活的高中学生。创建这个网站是为了记录和分享校园里的精彩瞬间和有趣故事。</p>
+                            </div>
+                            
+                            <div class="info-section">
+                                <h4>兴趣爱好</h4>
+                                <div class="skills">
+                                    <span class="skill-tag">摄影</span>
+                                    <span class="skill-tag">写作</span>
+                                    <span class="skill-tag">旅行</span>
+                                    <span class="skill-tag">音乐</span>
+                                    <span class="skill-tag">运动</span>
+                                </div>
+                            </div>
+                            
+                            <div class="info-section">
+                                <h4>联系方式</h4>
+                                <div class="contact-info">
+                                    <p>📧 lfxlfx_1@163.com</p>
+                                    <p>📱 +86 186-7769-8959</p>
+                                    <p>📍 校园生活区</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 贪吃蛇游戏区域 -->
+                    <div class="snake-game-container">
+                        <div class="game-header">
+                            <h3>贪吃蛇游戏</h3>
+                            <div class="game-score">得分: <span id="snakeScore">0</span></div>
+                        </div>
+                        <canvas id="snakeCanvas" width="400" height="400"></canvas>
+                        <div class="game-controls">
+                            <button id="pauseBtn" class="btn btn-small">暂停</button>
+                            <button id="restartBtn" class="btn btn-small">重新开始</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系页面替换为社交媒体按钮 -->
+        <section id="contact" class="page">
+            <div class="page-header">
+                <h2>社交媒体</h2>
+                <p>关注我的校园生活</p>
+            </div>
+            
+            <div class="social-buttons-container">
+                <button class="social-btn wechat-btn" onclick="showImage('wechat')">
+                    <span class="social-icon">💬</span>
+                    <span class="social-text">微信</span>
+                </button>
+                <button class="social-btn weibo-btn" onclick="showImage('qq')">
+                    <span class="social-icon">📱</span>
+                    <span class="social-text">QQ</span>
+                </button>
+                <button class="social-btn douyin-btn">
+                    <span class="social-icon">🎵</span>
+                    <span class="social-text">抖音</span>
+                </button>
+                <button class="social-btn bilibili-btn">
+                    <span class="social-icon">📺</span>
+                    <span class="social-text">B站</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
